@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My First Webpage</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 26px;
+    padding: 24px;
+    overflow: hidden;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(-45deg, #4a0000, #b00020, #ff1744, #d50000);
+    background-size: 400% 400%;
+    animation: sky 12s ease infinite;
+  }
+  @keyframes sky { 50% { background-position: 100% 100%; } }
+
+  /* Bouncing, glowing heading letters */
+  h1 { font-size: clamp(2rem, 7vw, 4.5rem); }
+  h1 .word { display: inline-block; white-space: nowrap; }
+  h1 .letter {
+    display: inline-block;
+    opacity: 0;
+    animation: drop .8s cubic-bezier(.2,1.8,.4,1) forwards,
+               wave 2.5s ease-in-out infinite;
+    animation-delay: calc(var(--i) * .07s), calc(2s + var(--i) * .1s);
+  }
+  @keyframes drop {
+    from { opacity: 0; transform: translateY(-200px) rotate(180deg); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes wave {
+    50% { translate: 0 -12px; color: #ffc1cc; text-shadow: 0 0 20px #ff8a80; }
+  }
+
+  /* Typing effect */
+  .typing {
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    font-family: "Courier New", monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    border-right: 3px solid #ffffff;
+    animation: type 2.5s steps(31) 1.8s forwards, blink .7s step-end infinite;
+  }
+  @keyframes type { to { width: 31ch; } }
+  @keyframes blink { 50% { border-color: transparent; } }
+
+  /* Yes and No buttons */
+  .question { font-size: 1.5rem; font-weight: bold; }
+  button, .link {
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: scale .2s, box-shadow .2s;
+  }
+  button {
+    width: 130px;
+    height: 52px;
+    border: none;
+    background: #ffffff;
+    color: #c4001d;
+  }
+  .buttons { display: flex; gap: 30px; }
+  #yes { animation: pulse 1.6s infinite; }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255,255,255,.8); }
+    100% { box-shadow: 0 0 0 24px rgba(255,255,255,0); }
+  }
+  #yes:hover, .link:hover { scale: 1.12; }
+  .slot { width: 130px; height: 52px; }
+  #no { transition: left .2s, top .2s; touch-action: none; }
+  #no.running { position: fixed; z-index: 5; }
+
+  /* Accepted popup */
+  .popup {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    background: rgba(0,0,0,.6);
+  }
+  .popup[hidden] { display: none; }
+  .card {
+    width: min(90vw, 340px);
+    padding: 34px 24px;
+    border-radius: 24px;
+    background: white;
+    color: #c4001d;
+    animation: pop .5s cubic-bezier(.2,1.8,.4,1);
+  }
+  .card h2 { font-size: 2.2rem; margin-bottom: 22px; }
+  .card button { background: #c4001d; color: white; }
+  @keyframes pop { from { scale: .3; opacity: 0; } }
+
+  .name { font-size: 1.4rem; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+
+  /* Rainbow spinning border */
+  @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  .link {
+    padding: 14px 30px;
+    color: white;
+    text-decoration: none;
+    border: 3px solid transparent;
+    background:
+      linear-gradient(#8e0000, #8e0000) padding-box,
+      conic-gradient(from var(--angle), #ff1744, #ffffff, #ff8a80, #ffffff, #ff1744) border-box;
+    animation: spin 2s linear infinite;
+  }
+  @keyframes spin { to { --angle: 360deg; } }
+  .link:hover { box-shadow: 0 0 30px #ff8a80; }
+
+  /* Floating hearts and confetti */
+  .heart {
+    position: fixed;
+    bottom: -80px;
+    line-height: 1;
+    color: rgba(255,170,185,.55);
+    pointer-events: none;
+    animation: rise linear infinite;
+  }
+  @keyframes rise { to { transform: translateY(-120vh) rotate(360deg); } }
+  .confetti {
+    position: fixed;
+    z-index: 20;
+    width: 10px;
+    height: 14px;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+  <h1 id="title">Welcome to My Website</h1>
+  <p class="typing">This is my first HTML webpage.</p>
+  <p class="question">Will you accept my Instagram Request (Aditya Sangekar)</p>
+  <div class="buttons">
+    <button id="yes">Yes</button>
+    <div class="slot"><button id="no">No</button></div>
+  </div>
+  <p class="name">Pawar Raviraj LinkedIn</p>
+  <a class="link" href="https://www.linkedin.com/in/raviraj-pawar-673b53334/"
+     target="_blank" rel="noopener">Visit LinkedIn Profile</a>
+
+  <div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="done" hidden>
+    <div class="card">
+      <h2 id="done">Accepted 🎉</h2>
+      <button id="close">Close</button>
+    </div>
+  </div>
+
+<script>
+  // Split the heading into animated letters, keeping words together
+  const title = document.getElementById("title");
+  const words = title.textContent.split(" ");
+  title.setAttribute("aria-label", title.textContent);
+  let i = 0;
+  title.innerHTML = words.map(word =>
+    '<span class="word" aria-hidden="true">' +
+    [...word].map(c => `<span class="letter" style="--i:${i++}">${c}</span>`).join("") +
+    '</span>'
+  ).join(" ");
+
+  // Floating hearts
+  for (let n = 0; n < 25; n++) {
+    const b = document.createElement("span");
+    const size = 10 + Math.random() * 60;
+    b.className = "heart";
+    b.textContent = "\u2665";
+    b.style.cssText = `font-size:${size}px;left:${Math.random() * 100}%;
+      animation-duration:${6 + Math.random() * 10}s;animation-delay:-${Math.random() * 10}s`;
+    document.body.appendChild(b);
+  }
+
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const popup = document.getElementById("popup");
+
+  // The No button runs away
+  function runAway(e) {
+    e.preventDefault();
+    const w = no.offsetWidth, h = no.offsetHeight;
+    const now = no.getBoundingClientRect();
+    const y = yes.getBoundingClientRect();
+    let left, top, tries = 0, bad;
+    do {
+      left = 10 + Math.random() * (innerWidth - w - 20);
+      top = 10 + Math.random() * (innerHeight - h - 20);
+      const nearOld = Math.hypot(left - now.left, top - now.top) < 140;
+      const onYes = left < y.right + 30 && left + w > y.left - 30 &&
+                    top < y.bottom + 30 && top + h > y.top - 30;
+      bad = nearOld || onYes;
+    } while (bad && ++tries < 50);
+
+    if (!no.classList.contains("running")) {
+      no.style.left = now.left + "px";
+      no.style.top = now.top + "px";
+      no.classList.add("running");
+      no.offsetWidth; // lets the first jump animate
+    }
+    no.style.left = left + "px";
+    no.style.top = top + "px";
+  }
+  ["pointerenter", "pointerdown", "click"].forEach(type => no.addEventListener(type, runAway));
+
+  // Yes shows the popup with confetti
+  yes.addEventListener("click", () => {
+    popup.hidden = false;
+    document.getElementById("close").focus();
+    for (let n = 0; n < 120; n++) {
+      const c = document.createElement("span");
+      c.className = "confetti";
+      c.style.left = innerWidth / 2 + "px";
+      c.style.top = innerHeight / 2 + "px";
+      c.style.background = `hsl(${340 + Math.random() * 70}, 100%, ${50 + Math.random() * 35}%)`;
+      document.body.appendChild(c);
+      const x = (Math.random() - .5) * 700;
+      const y = -100 - Math.random() * 300;
+      c.animate([
+        { transform: "translate(0, 0)", opacity: 1 },
+        { transform: `translate(${x}px, ${y}px) rotate(360deg)`, opacity: 1, offset: .4 },
+        { transform: `translate(${x * 1.3}px, 600px) rotate(900deg)`, opacity: 0 }
+      ], { duration: 1800 + Math.random() * 800, easing: "ease-out" })
+      .onfinish = () => c.remove();
+    }
+  });
+
+  document.getElementById("close").addEventListener("click", () => {
+    popup.hidden = true;
+    yes.focus();
+  });
+</script>
+</body>
+</html>
